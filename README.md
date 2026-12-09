@@ -1,12 +1,12 @@
 # HOSPITAL_MANAGEMENT_SYSTEM
 
-## 📌 Project Overview
+##  Project Overview
 
 A desktop **Hospital Management System** built with Python and **tkinter**. It manages patients, doctors, and appointments through a simple tabbed window, and stores all data in plain **CSV files**. There is nothing to install beyond Python itself.
 
 **Author:** Sudarshan
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Hospital Management System/
@@ -22,13 +22,13 @@ Hospital Management System/
 
 `main.py` and the three CSV files are inside the inner `Hospital Management System` folder. The CSV files must stay in the same folder as `main.py`. If a file is missing, the program starts with an empty list and creates it on the first save.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python 3
 - `tkinter` / `ttk` (GUI, built into Python)
 - `csv`, `os`, `shutil`, `datetime`, `unicodedata` (standard library)
 
-## ✨ Features
+## Features
 
 - **Patients tab:** add a patient (name, age, phone, disease), view all patients, delete a selected patient.
 - **Doctors tab:** add a doctor (name, age, phone, specialization), view all doctors, delete a selected doctor.
@@ -37,7 +37,7 @@ Hospital Management System/
 - **Auto-generated IDs:** patients `P0001`, doctors `D0001`, appointments `Apt0001`.
 - **Cascade delete:** deleting a patient or doctor also removes their appointments, after a confirmation message.
 
-## ✅ Validation Rules
+## Validation Rules
 
 | Field | Rule |
 |---|---|
@@ -48,7 +48,7 @@ Hospital Management System/
 | Appointment date | `YYYY-MM-DD`, today or later |
 | Appointment clash | A doctor cannot have two appointments on the same day, and neither can a patient |
 
-## 🗄️ Data Files
+## Data Files
 
 | File | Columns |
 |---|---|
@@ -58,7 +58,7 @@ Hospital Management System/
 
 Files use `utf-8-sig` encoding, so Excel shows Nepali text correctly.
 
-## 🛡️ Data Safety
+## Data Safety
 
 - **Safe saving:** data is written to a temporary file first, then swapped in, so a crash cannot leave a half-written CSV.
 - **Undo on failure:** if saving fails (for example the CSV is open in Excel), the change is rolled back and an error is shown.
@@ -66,7 +66,7 @@ Files use `utf-8-sig` encoding, so Excel shows Nepali text correctly.
 - **Automatic backup:** if any row is invalid, a timestamped `.bak` copy of that file is saved before anything can be overwritten.
 - **Orphan check:** a warning is shown if an appointment points to a patient or doctor that no longer exists.
 
-## ▶️ How to Run
+## How to Run
 
 **1. Check that Python 3 is installed**
 ```bash
@@ -82,14 +82,14 @@ python main.py
 
 No `pip install` is needed. On some Linux systems, install tkinter first: `sudo apt install python3-tk`.
 
-## ⚠️ Notes
+##  Notes
 
 - Close the CSV files in Excel before adding or deleting records, otherwise saving will fail.
 - Booking rejects past dates, but old appointments already in the CSV still load.
 - IDs are limited to 4 digits (up to 9999 records per table).
 - Do not edit the CSV headers, as the program checks that all columns are present.
 
-## 🚀 Future Improvements
+## Future Improvements
 
 - Add appointment time slots, not just dates.
 - Add edit/update for patients and doctors.
